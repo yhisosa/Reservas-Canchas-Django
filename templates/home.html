@@ -1,22 +1,76 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block titulo %}
-HOME 🏠
+Listado de Canchas 🏟️
 {% endblock %}
 
 {% block contenido %}
 
-    {% if user.is_authenticated %}
-        Hola {{ user.username }}
+<div class="page-title">
+    <h1>Encuentra tu cancha de fútbol y reserva.</h1>
+</div>
 
-        <form action="{% url 'logout' %}" method="post">
-            {% csrf_token %}
-            <button type="submit">Log out</button>
-        </form>
+<div class="home-layout">
+    
+    <aside class="sidebar-filters">
+        <h3>Selección de Filtros</h3>
+        
+        <div class="filter-group">
+            <h4>Regiones (Ubicación)</h4>
+            <label><input type="checkbox"> Maule (5)</label>
+            <label><input type="checkbox"> San Clemente (3)</label>
+            <label><input type="checkbox"> Talca (8)</label>
+        </div>
 
-    {% else %}
-        <h1>No estas logeado</h1>
-        <a href="{% url 'login' %}">Log in</a>
-    {% endif %}
+        <hr>
 
-{% endblock %}
+        <div class="filter-group">
+            <h4>Precio / Tipo</h4>
+            <label><input type="radio" name="tipo_cancha" value="f7"> Fútbol 7</label>
+            <label><input type="radio" name="tipo_cancha" value="f11"> Fútbol 11</label>
+            <label><input type="radio" name="tipo_cancha" value="f5"> Fútbol 5</label>
+        </div>
+
+        <button class="btn-filter">Aplicar Filtros</button>
+    </aside>
+
+    <section class="cancha-list">
+        <h2>Canchas Disponibles (25)</h2>
+        
+        <div class="cancha-card">
+            <img src="{% static 'img/cancha1.jpg' %}" alt="Cancha de fútbol 7, Talca">
+            <div class="cancha-info">
+                <h4>Cancha de Fútbol 7 | Talca</h4>
+                <p class="rating">⭐⭐⭐⭐</p>
+                <div class="cancha-details">
+                    <span class="price">$23.000 / Hr</span>
+                    <a href="#" class="btn-reserve">Reservar</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="cancha-card">
+            <img src="{% static 'img/cancha2.jpg' %}" alt="Cancha de fútbol 11, San Clemente">
+            <div class="cancha-info">
+                <h4>Cancha de Fútbol 11 | San Clemente</h4>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <div class="cancha-details">
+                    <span class="price">$29.000 / Hr</span>
+                    <a href="#" class="btn-reserve">Reservar</a>
+                </div>
+            </div>
+        </div>
+        {# ... resto del contenido ... #}
+
+{% block scripts %}
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock scripts %}
+    <section class="cancha-list">
+            <h2>Canchas Disponibles (Cargando...)</h2>
+
+
+    </section>
+</div>
+
+{% endblock contenido %}

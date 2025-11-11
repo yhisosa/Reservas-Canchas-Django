@@ -1,13 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> {% block titulo %} TITULO BASE {% endblock %}</title>
+    <title>{% block titulo %}Reservas de Canchas{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    {% block contenido %}
-    ESTE ES EL CONTENIDO DEL ARCHIVO BASE
+    <header class="navbar">
+        <a href="{% url 'home' %}" class="logo">⚽ CanchaYa!</a>
+        <nav>
+            <a href="{% url 'home' %}">Inicio</a>
+            <a href="#">Reservas</a>
+            {% if user.is_authenticated %}
+                <a href="#">Hola, {{ user.username }}</a>
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-button">Salir <i class="fa-solid fa-right-from-bracket"></i></button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" class="nav-button">Ingresar <i class="fa-solid fa-user"></i></a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block contenido %}
+        {% endblock %}
+ </main>
+    
+    <footer class="footer">
+        <p>&copy; 2025 Reservas de Canchas. Ingeniería en Informática.</p>
+    </footer>
+
+    {% block scripts %}
     {% endblock %}
 </body>
 </html>

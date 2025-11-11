@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Reserva de Cancha | {{ cancha.nombre }} 🏟️
+{% endblock %}
+
+{% block contenido %}
+
+<div class="reserva-layout">
+    <aside class="cancha-detail">
+        <img src="{% static 'img/cancha1.jpg' %}" alt="Cancha de Fútbol 7">
+        <h2>{{ cancha.nombre|default:"Cancha de Fútbol 7 | Talca" }}</h2>
+        <p>Ubicación: <strong>Talca, Chile</strong></p>
+        <p>Tipo: <strong>Fútbol 7</strong></p>
+        <p class="detail-price">Precio por Hora: <strong>${{ cancha.precio|default:"23.000" }}</strong></p>
+        <p class="description">
+            Cancha de pasto sintético de última generación, ideal para partidos amistosos o ligas locales.
+            Disponibilidad de camarines y estacionamiento gratuito.
+        </p>
+        <hr>
+        <h4>Opiniones (4.5 ⭐)</h4>
+        </aside>
+
+    <section class="reserva-form-container">
+        <h3>Selecciona tu Horario</h3>
+        
+        <form id="formReserva" method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="fecha">Fecha de Reserva:</label>
+                <input type="date" id="fecha" name="fecha" required min="{% now 'Y-m-d' %}">
+            </div>
+
+            <div class="form-group">
+                <label for="hora_inicio">Hora de Inicio:</label>
+                <select id="hora_inicio" name="hora_inicio" required disabled>
+                    <option value="">Seleccione una hora disponible</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="duracion">Duración (horas):</label>
+                <select id="duracion" name="duracion" required disabled>
+                    <option value="1">1 hora</option>
+                    <option value="1.5">1.5 horas</option>
+                    <option value="2">2 horas</option>
+                </select>
+            </div>
+            
+            <hr>
+            
+            <div class="resumen-reserva">
+                <p>Resumen:</p>
+                <p>Costo total: <strong id="costoTotal">$0</strong></p>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btnReservar" disabled>
+                Continuar con el Pago
+            </button>
+        </form>
+    </section>
+</div>
+
+{% endblock contenido %}
+
+{% block scripts %}
+<script src="{% static 'js/reserva.js' %}"></script>
+{% endblock scripts %}
